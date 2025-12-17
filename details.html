@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Hospital Details</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Unified Navigation Header -->
+    <header class="navbar">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>WELL AXIS</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="homepage.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="records.html"><i class="fas fa-file-medical"></i> Records</a></li>
+                    <li><a href="appointment.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+                    <li><a href="details.html" class="active"><i class="fas fa-hospital"></i> Hospital Info</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="background-overlay"></div>
+    <div class="container">
+        <header class="page-header">
+            <div>
+                <h2><i class="fas fa-hospital"></i> MANIPAL HOSPITAL </h2>
+                <p>Providing exceptional healthcare services since 1985</p>
+            </div>
+        </header>
+
+        <div class="medical-illustration">
+            <div class="illustration-item">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <div class="illustration-item">
+                <i class="fas fa-user-md"></i>
+            </div>
+            <div class="illustration-item">
+                <i class="fas fa-ambulance"></i>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="about">About</button>
+            <button class="tab-btn" data-tab="facilities">Facilities</button>
+            <button class="tab-btn" data-tab="reviews">Reviews</button>
+        </div>
+
+        <!-- About Tab -->
+        <div id="about" class="tab-content active">
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <img src="reddy.jpg" alt="Dr. G KRISHNA REDDY">
+                        <div>
+                            <h3>DR. G KRISHNA REDDY</h3>
+                            <p>Chief CONSULTANT</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p>With over 15 years of experience in internal medicine, Dr. Sharma leads our team with dedication and expertise in cardiovascular health.</p>
+                        <p><strong>Specialties:</strong> GENERAL MEDICINE,ONCRONOLOGIST Consultation</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <img src="anil.jpg" alt="Dr. ANIL KUMAR KARANAM">
+                        <div>
+                            <h3>Dr.ANIL KUMAR KARANAM </h3>
+                            <p>CARDIAC ANESTHETIST</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p>Dr. ANIL is a renowned surgeon with expertise in minimally invasive procedures and robotic surgery, having performed over 2000 successful surgeries.</p>
+                        <p><strong>Specialties:</strong> CARDIAC SURGERY</p>
+                    </div>
+                </div>
+            </div>
+                   <div class="card">
+                    <div class="card-header">
+                        <img src="harika.webp" alt="Dr. Priya Sharma">
+                        <div>
+                            <h3>DR. HARIKA UPPALAPATI</h3>
+                            <p>GENERAL PHYSICIAN</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p>With over 11 years of experience in internal medicine, Dr. HARIKA leads our team with dedication and expertise in General health.</p>
+                        <p><strong>Specialties:</strong> GENERAL PHYSICIAN</p>
+                    </div>
+                </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-building"></i> Our Mission</h3>
+                </div>
+                <div class="card-body">
+                    <p>At MANIPAL HOSPITAL, we are committed to providing compassionate, high-quality healthcare to our community. Our mission is to heal, comfort, and serve with excellence.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Facilities Tab -->
+        <div id="facilities" class="tab-content">
+            <div class="facility-grid">
+                <div class="facility-card">
+                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400&q=80" alt="Emergency Room">
+                    <div class="facility-info">
+                        <h3><i class="fas fa-ambulance"></i> Emergency Department</h3>
+                        <p>24/7 emergency care with specialized trauma teams and advanced life support equipment</p>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <img src="ot.avif" alt="Operating Theater">
+                    <div class="facility-info">
+                        <h3><i class="fas fa-procedures"></i> Operating Theaters</h3>
+                        <p>State-of-the-art surgical suites equipped with the latest technology and HEPA filtration systems</p>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <img src="laboratory diagno.jpeg" alt="Laboratory">
+                    <div class="facility-info">
+                        <h3><i class="fas fa-flask"></i> Diagnostic Laboratory</h3>
+                        <p>Comprehensive diagnostic services with quick turnaround and automated analysis systems</p>
+                    </div>
+                </div>
+
+                <div class="facility-card"> 
+                    <img src ="radiology lab.jpg" alt="Radiology">
+                    <div class="facility-info">
+                        <h3><i class="fas fa-x-ray"></i> Radiology Department</h3>
+                        <p>Digital imaging services including MRI, CT scans, and X-rays with AI-assisted diagnostics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews Tab -->
+        <div id="reviews" class="tab-content">
+            <div class="review-form">
+                <h3>Leave a Review</h3>
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="reviewerName">Your Name</label>
+                        <input type="text" id="reviewerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rating">Rating</label>
+                        <select id="rating" required>
+                            <option value="5">5 Stars - Excellent</option>
+                            <option value="4">4 Stars - Good</option>
+                            <option value="3">3 Stars - Average</option>
+                            <option value="2">2 Stars - Poor</option>
+                            <option value="1">1 Star - Very Poor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewText">Review</label>
+                        <textarea id="reviewText" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                </form>
+            </div>
+
+            <div class="reviews-list">
+                <h3>Recent Reviews</h3>
+                <div class="review-item">
+                    <div class="review-header">
+                        <h4>Amitabh Khanna</h4>
+                        <div class="rating">★★★★★</div>
+                    </div>
+                    <p class="review-date">December 10, 2023</p>
+                    <p class="review-text">Exceptional cardiac care during my bypass surgery. The team was professional and compassionate throughout my recovery.</p>
+                </div>
+
+                <div class="review-item">
+                    <div class="review-header">
+                        <h4>Priya Nair</h4>
+                        <div class="rating">★★★★☆</div>
+                    </div>
+                    <p class="review-date">November 28, 2023</p>
+                    <p class="review-text">Great pediatric care for my child. Dr. Meena Iyer is wonderful with kids and very knowledgeable.</p>
+                </div>
+
+                <div class="review-item">
+                    <div class="review-header">
+                        <h4>Rajiv Malhotra</h4>
+                        <div class="rating">★★★★★</div>
+                    </div>
+                    <p class="review-date">November 15, 2023</p>
+                    <p class="review-text">The emergency room staff saved my life during a heart attack. Quick response and excellent treatment.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="details.js"></script>
+    <script>
+        // Add staggered animations to cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card, .facility-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('staggered-animation');
+            });
+            
+            // Add authentication buttons based on login status
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+            const navUl = document.querySelector('nav ul');
+            
+            // Add authentication buttons based on login status
+            if (loggedInUser) {
+                // User is logged in, show sign out button
+                const signOutLi = document.createElement('li');
+                signOutLi.innerHTML = '<a href="#" id="signOutBtn" class="nav-button"><i class="fas fa-sign-out-alt"></i> Sign Out</a>';
+                navUl.appendChild(signOutLi);
+                
+                // Add sign out functionality
+                signOutLi.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('loggedInUser');
+                    window.location.href = 'homepage.html';
+                });
+            } else {
+                // User is not logged in, show sign in and register buttons
+                const authButtons = `
+                    <li><a href="login.html" class="nav-button"><i class="fas fa-sign-in-alt"></i> Sign In</a></li>
+                    <li><a href="register.html" class="nav-button register-btn"><i class="fas fa-user-plus"></i> Register</a></li>
+                `;
+                navUl.insertAdjacentHTML('beforeend', authButtons);
+            }
+        });
+    </script>
+    <style>
+        body {
+            background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('https://images.unsplash.com/photo-1512677319958-8c4c5a188023?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1586773860418-d37222d8fce2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+            background-size: cover;
+            z-index: -2;
+            opacity: 0.9;
+        }
+        
+        .page-header p {
+            color: #666;
+            margin-top: 5px;
+            font-size: 16px;
+        }
+        
+        .staggered-animation {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .nav-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-left: 10px;
+        }
+        
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .register-btn {
+            background: rgba(26, 115, 232, 0.2);
+        }
+        
+        .register-btn:hover {
+            background: rgba(26, 115, 232, 0.3);
+        }
+        
+        .nav-button.active {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card-header p, .facility-info h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .review-form, .reviews-list {
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .tabs {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .tabs::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #1a73e8, #6a11cb);
+            transform: scaleX(0.3);
+            transform-origin: left;
+        }
+        
+        .tabs {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tabs::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #6a11cb, #1a73e8);
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+        
+        .medical-illustration {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0 30px;
+        }
+        
+        .illustration-item {
+            font-size: 32px;
+            color: #1a73e8;
+            background: linear-gradient(135deg, #ffffff, #f0f7ff);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 12px rgba(26, 115, 232, 0.2);
+            border: 2px solid #1a73e8;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background: linear-gradient(90deg, #1a73e8, #6a11cb);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        nav ul li a.active {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+        }
+    </style>
+</body>
+</html>

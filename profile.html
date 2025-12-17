@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - MediCare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Unified Navigation Header -->
+    <header class="navbar">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediCare System</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="homepage.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="records.html"><i class="fas fa-file-medical"></i> Records</a></li>
+                    <li><a href="appointment.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+                    <li><a href="details.html"><i class="fas fa-hospital"></i> Hospital Info</a></li>
+                    <li><a href="profile.html" class="active"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="#" id="signOutBtn" class="nav-button"><i class="fas fa-sign-out-alt"></i> Sign Out</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="background-overlay"></div>
+    <div class="container">
+        <header class="page-header">
+            <div>
+                <h2><i class="fas fa-user"></i> User Profile</h2>
+                <p>Your personal information and unique identifier</p>
+            </div>
+        </header>
+
+        <div class="profile-container">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3 id="userName">User Name</h3>
+                    <p id="userRole">User Role</p>
+                </div>
+
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <label><i class="fas fa-id-card"></i> Unique ID:</label>
+                        <span id="uniqueId">Loading...</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <label><i class="fas fa-user"></i> Full Name:</label>
+                        <span id="fullName">Loading...</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <label><i class="fas fa-envelope"></i> Email:</label>
+                        <span id="email">Loading...</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <label><i class="fas fa-phone"></i> Phone:</label>
+                        <span id="phone">Loading...</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <label><i class="fas fa-calendar-alt"></i> Date of Birth:</label>
+                        <span id="dob">Loading...</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <label><i class="fas fa-venus-mars"></i> Gender:</label>
+                        <span id="gender">Loading...</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <label><i class="fas fa-map-marker-alt"></i> Address:</label>
+                        <span id="address">Loading...</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <label><i class="fas fa-tint"></i> Blood Group:</label>
+                        <span id="bloodGroup">Loading...</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <label><i class="fas fa-ambulance"></i> Emergency Contact:</label>
+                        <span id="emergencyContact">Loading...</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <label><i class="fas fa-phone-alt"></i> Emergency Phone:</label>
+                        <span id="emergencyPhone">Loading...</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <label><i class="fas fa-qrcode"></i> QR Code:</label>
+                        <div id="qrCodeContainer" class="qr-code-container">
+                            <div id="qrCode"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <label><i class="fas fa-calendar"></i> Member Since:</label>
+                        <span id="memberSince">Loading...</span>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <button id="downloadQrBtn" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Download QR Code
+                    </button>
+                    <button id="printProfileBtn" class="btn btn-secondary">
+                        <i class="fas fa-print"></i> Print Profile
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Medical Records Section -->
+        <div class="section-container">
+            <h3><i class="fas fa-file-medical"></i> My Medical Records</h3>
+            <div id="medicalRecordsList" class="records-list">
+                <p>Loading medical records...</p>
+            </div>
+        </div>
+
+        <!-- Appointments Section -->
+        <div class="section-container">
+            <h3><i class="fas fa-calendar-check"></i> My Appointments</h3>
+            <div id="appointmentsList" class="records-list">
+                <p>Loading appointments...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="profile.js"></script>
+    <style>
+        body {
+            background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1586773860418-d37222d8fce2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+            background-size: cover;
+            z-index: -2;
+            opacity: 0.9;
+        }
+        
+        .profile-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .profile-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .avatar {
+            font-size: 64px;
+            color: #1a73e8;
+            margin-bottom: 15px;
+        }
+        
+        .profile-header h3 {
+            margin: 0;
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .profile-header p {
+            margin: 5px 0 0;
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .profile-details {
+            margin-bottom: 30px;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(245, 245, 245, 0.7);
+            border-radius: 8px;
+        }
+        
+        .detail-item label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .detail-item span {
+            font-size: 16px;
+            color: #555;
+            word-break: break-all;
+        }
+        
+        .qr-code-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        #qrCode {
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .profile-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .profile-actions .btn {
+            flex: 1;
+            max-width: 200px;
+        }
+        
+        .section-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .section-container h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 10px;
+        }
+        
+        .records-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .record-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            background: rgba(245, 245, 245, 0.7);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .record-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .record-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .record-title {
+            font-weight: bold;
+            color: #1a73e8;
+        }
+        
+        .record-date {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .record-details {
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .record-details p {
+            margin: 5px 0;
+        }
+        
+        .status {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .status.confirmed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status.pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status.completed {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .profile-card {
+                margin: 15px;
+                padding: 20px;
+            }
+            
+            .profile-actions {
+                flex-direction: column;
+            }
+            
+            .profile-actions .btn {
+                max-width: 100%;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Appointments</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Unified Navigation Header -->
+    <header class="navbar">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediCare System</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="homepage.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="records.html"><i class="fas fa-file-medical"></i> Records</a></li>
+                    <li><a href="appointment.html" class="active"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+                    <li><a href="details.html"><i class="fas fa-hospital"></i> Hospital Info</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="background-overlay"></div>
+    <div class="container">
+        <header class="page-header">
+            <div>
+                <h2><i class="fas fa-calendar-check"></i> Appointments</h2>
+                <p>Schedule and manage patient appointments</p>
+            </div>
+            <button id="scheduleAppointmentBtn" class="btn btn-primary">
+                <i class="fas fa-calendar-plus"></i> Schedule Appointment
+            </button>
+        </header>
+
+        <div class="appointments-filter">
+            <input type="text" id="searchAppointments" placeholder="Search appointments...">
+            <select id="filterStatus">
+                <option value="">All Statuses</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+            </select>
+        </div>
+
+        <div class="appointments-list">
+            <div class="medical-illustration">
+                <div class="illustration-item">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="illustration-item">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="illustration-item">
+                    <i class="fas fa-hospital"></i>
+                </div>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Doctor</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="appointmentsTableBody">
+                    <!-- Appointments will be populated here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Appointment Modal -->
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modalTitle">Schedule Appointment</h3>
+            <form id="appointmentForm">
+                <input type="hidden" id="appointmentId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="patientName">Patient Name</label>
+                        <input type="text" id="patientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="doctor">Doctor</label>
+                        <select id="doctor" required>
+                            <option value="">Select Doctor</option>
+                            <!-- Doctor options will be populated dynamically -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dateTime">Date & Time</label>
+                        <input type="datetime-local" id="dateTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status" required>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="doctorActions" style="display: none; margin-top: 15px;">
+                    <button type="button" id="acceptBtn" class="btn btn-success">Accept Appointment</button>
+                    <button type="button" id="rejectBtn" class="btn btn-danger">Reject Appointment</button>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="appointments.js"></script>
+    <script>
+        // Add fade-in animation to table rows
+        document.addEventListener('DOMContentLoaded', function() {
+            const tableRows = document.querySelectorAll('tbody tr');
+            tableRows.forEach((row, index) => {
+                row.style.animationDelay = `${index * 0.1}s`;
+                row.classList.add('fade-in-row');
+            });
+            
+            // Add authentication buttons based on login status
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+            const navUl = document.querySelector('nav ul');
+            
+            // Add authentication buttons based on login status
+            if (loggedInUser) {
+                // User is logged in, show sign out button
+                const signOutLi = document.createElement('li');
+                signOutLi.innerHTML = '<a href="#" id="signOutBtn" class="nav-button"><i class="fas fa-sign-out-alt"></i> Sign Out</a>';
+                navUl.appendChild(signOutLi);
+                
+                // Add sign out functionality
+                signOutLi.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('loggedInUser');
+                    window.location.href = 'homepage.html';
+                });
+            } else {
+                // User is not logged in, show sign in and register buttons
+                const authButtons = `
+                    <li><a href="login.html" class="nav-button"><i class="fas fa-sign-in-alt"></i> Sign In</a></li>
+                    <li><a href="register.html" class="nav-button register-btn"><i class="fas fa-user-plus"></i> Register</a></li>
+                `;
+                navUl.insertAdjacentHTML('beforeend', authButtons);
+            }
+        });
+    </script>
+    <style>
+        body {
+            background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('https://images.unsplash.com/photo-1584467735871-8e85353f95f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1586773860418-d37222d8fce2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+            background-size: cover;
+            z-index: -2;
+            opacity: 0.9;
+        }
+        
+        .page-header p {
+            color: #666;
+            margin-top: 5px;
+            font-size: 16px;
+        }
+        
+        .fade-in-row {
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        tbody tr {
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        tbody tr:hover {
+            background: linear-gradient(90deg, rgba(26, 115, 232, 0.1), rgba(106, 17, 203, 0.1));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(106, 17, 203, 0.2);
+        }
+        
+        .nav-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-left: 10px;
+        }
+        
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .register-btn {
+            background: rgba(26, 115, 232, 0.2);
+        }
+        
+        .register-btn:hover {
+            background: rgba(26, 115, 232, 0.3);
+        }
+        
+        .nav-button.active {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .appointments-filter {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .appointments-list {
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .medical-illustration {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0 30px;
+        }
+        
+        .illustration-item {
+            font-size: 32px;
+            color: #1a73e8;
+            background: linear-gradient(135deg, #ffffff, #f0f7ff);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 12px rgba(26, 115, 232, 0.2);
+            border: 2px solid #1a73e8;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background: linear-gradient(90deg, #1a73e8, #6a11cb);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        nav ul li a.active {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Button styles */
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        
+        .btn-success:hover {
+            background-color: #218838;
+        }
+        
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+        }
+    </style>
+</body>
+</html>
